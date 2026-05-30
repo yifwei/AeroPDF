@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AeroPDF — Sleek Client-Side PDF Merger</title>
+    <meta name="description" content="Merge your PDF files securely, rapidly, and entirely within your browser. No server uploads, maximum privacy.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- pdf-lib library -->
+    <script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="glow-bg"></div>
+    
+    <div class="app-container">
+        <header>
+            <div class="logo">
+                <i data-lucide="layers" class="logo-icon"></i>
+                <h1>Aero<span>PDF</span></h1>
+            </div>
+            <p class="subtitle">Secure client-side PDF merging. Your files never leave your device.</p>
+        </header>
+
+        <main>
+            <!-- Dropzone -->
+            <div id="dropzone" class="dropzone">
+                <input type="file" id="file-input" multiple accept=".pdf" class="file-input">
+                <div class="dropzone-content">
+                    <div class="icon-wrapper">
+                        <i data-lucide="upload-cloud" class="upload-icon"></i>
+                    </div>
+                    <h2>Drag & drop your PDFs here</h2>
+                    <p>or <span class="browse-btn">browse files</span></p>
+                    <span class="file-limit-info">Supports multiple PDF documents</span>
+                </div>
+            </div>
+
+            <!-- List Area -->
+            <div id="file-list-section" class="file-list-section hidden">
+                <div class="section-header">
+                    <h3>Selected Files (<span id="file-count">0</span>)</h3>
+                    <button id="clear-all-btn" class="text-btn">
+                        <i data-lucide="trash-2"></i> Clear All
+                    </button>
+                </div>
+
+                <div id="file-list" class="file-list">
+                    <!-- Dynamic File Items go here -->
+                </div>
+
+                <!-- Merge Settings / Actions -->
+                <div class="action-panel">
+                    <div class="input-group">
+                        <label for="output-name">Output File Name</label>
+                        <div class="input-wrapper">
+                            <input type="text" id="output-name" value="merged_document" placeholder="merged_document">
+                            <span class="extension">.pdf</span>
+                        </div>
+                    </div>
+
+                    <button id="merge-btn" class="primary-btn">
+                        <i data-lucide="git-merge" class="btn-icon animate-pulse"></i>
+                        <span>Merge Files</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Progress & Success Overlay -->
+            <div id="status-overlay" class="status-overlay hidden">
+                <div class="status-card">
+                    <div id="status-loading" class="status-loading">
+                        <div class="spinner"></div>
+                        <h3>Merging Documents...</h3>
+                        <p>Processing and optimizing PDF structures in memory.</p>
+                    </div>
+                    <div id="status-success" class="status-success hidden">
+                        <div class="success-icon-wrapper">
+                            <i data-lucide="check" class="success-icon"></i>
+                        </div>
+                        <h3>Merge Successful!</h3>
+                        <p>Your new PDF has been created and downloading should begin shortly.</p>
+                        <button id="reset-btn" class="secondary-btn">Merge More Files</button>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <p>Designed for security. Powered by WebAssembly and local modern javascript APIs. Ready to be hosted on GitHub Pages.</p>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
